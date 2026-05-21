@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Environment-specific appsettings (may contain secrets)
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
+appsettings.Local.json
+
+# User secrets & env files
+secrets.json
+.env
+*.env
+*.env.local
+
+# NuGet
+*.nupkg
+packages/
