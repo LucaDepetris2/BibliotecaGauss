@@ -13,9 +13,10 @@ namespace Biblioteca.API.Services
             _userRepository = userRepository;
         }
 
-        public async Task AddAsync(User User)
+        public async Task AddAsync(User user)
         {
-            await _userRepository.AddAsync(User);
+            user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
+            await _userRepository.AddAsync(user);
         }
 
         public async Task DeleteAsync(int id)
@@ -35,6 +36,7 @@ namespace Biblioteca.API.Services
 
         public async Task UpdateAsync(User User)
         {
+            User.Password = BCrypt.Net.BCrypt.HashPassword(User.Password);
             await _userRepository.UpdateAsync(User);
         }
     }

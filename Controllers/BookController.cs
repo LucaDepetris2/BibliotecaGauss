@@ -2,13 +2,14 @@
 using Biblioteca.API.Repositories.Interfaces;
 using Biblioteca.API.Services.Interfaces;
 using Biblioteca.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteca.API
 {
     [ApiController]
     [Route("api/[controller]")]
-
+    [Authorize]
     public class BookController : ControllerBase
     {
         private readonly IBookService _bookService;

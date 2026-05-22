@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\exolu\\\\source\\\\repos\\\\Biblioteca\\\\Biblioteca.Front\" -Recurse -Force | Select-Object FullName, @{Name=\"Type\"; Expression={if\\($_.PSIsContainer\\){\"DIR\"}else{\"FILE\"}}} | Sort-Object FullName | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\exolu\\\\source\\\\repos\\\\Biblioteca\\\\Biblioteca.Front\" -Recurse -Force | ForEach-Object { $_.FullName.Replace\\('C:\\\\Users\\\\exolu\\\\source\\\\repos\\\\Biblioteca\\\\Biblioteca.Front\\\\', ''\\) } | Sort-Object)",
+      "WebFetch(domain:localhost)"
+    ]
+  }
+}

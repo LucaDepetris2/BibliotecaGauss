@@ -1,3 +1,7 @@
 <Solution>
   <Project Path="Biblioteca.API.csproj" />
+  <Project Path="Biblioteca.Front/biblioteca.front.esproj">
+    <Build />
+    <Deploy />
+  </Project>
 </Solution>

@@ -24,3 +24,8 @@ secrets.json
 # NuGet
 *.nupkg
 packages/
+
+# Frontend
+Biblioteca.Front/node_modules/
+Biblioteca.Front/dist/
+Biblioteca.Front/.vite/
