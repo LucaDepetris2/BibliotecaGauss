@@ -1,10 +1,10 @@
-using Biblioteca.API.Services.Interfaces;
+﻿using Biblioteca.API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteca.API.Controllers
 {
     [ApiController]
-    [Route("api/auth")]
+    [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;

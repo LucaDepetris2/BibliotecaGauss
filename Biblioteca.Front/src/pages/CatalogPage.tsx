@@ -1,76 +1,18 @@
-import { useEffect, useState } from 'react';
-import { useBooks } from '../hooks/useBooks';
-import { useRentals } from '../hooks/useRentals';
+import { useCatalogPage } from '../hooks/useCatalogPage';
 import { Modal } from '../components/Modal';
-import type { AuthUser, Book, BookInput } from '../types';
+import type { AuthUser } from '../types';
 
 interface Props {
   user: AuthUser;
 }
 
-const EMPTY_BOOK: BookInput = { name: '', author: '', status: 'Available' };
-
 export function CatalogPage({ user }: Props) {
-  const { books, loading: booksLoading, error: booksError, fetchBooks, createBook, updateBook, deleteBook } = useBooks();
-  const { rentals, loading: rentalsLoading, error: rentalsError, fetchRentals, createRental, deleteRental } = useRentals();
-
-  const [showModal, setShowModal] = useState(false);
-  const [editingBook, setEditingBook] = useState<Book | null>(null);
-  const [form, setForm] = useState<BookInput>(EMPTY_BOOK);
-
-  useEffect(() => {
-    fetchBooks();
-    fetchRentals();
-  }, [fetchBooks, fetchRentals]);
-
-  const refresh = async () => {
-    await fetchBooks();
-    await fetchRentals();
-  };
-
-  const openCreate = () => {
-    setEditingBook(null);
-    setForm(EMPTY_BOOK);
-    setShowModal(true);
-  };
-
-  const openEdit = (book: Book) => {
-    setEditingBook(book);
-    setForm({ name: book.name, author: book.author, status: book.status });
-    setShowModal(true);
-  };
-
-  const closeModal = () => {
-    setShowModal(false);
-    setEditingBook(null);
-    setForm(EMPTY_BOOK);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const ok = editingBook
-      ? await updateBook(editingBook.id, form)
-      : await createBook(form);
-    if (ok) closeModal();
-  };
-
-  const handleDelete = async (id: number) => {
-    if (!confirm('¿Eliminar este libro?')) return;
-    await deleteBook(id);
-  };
-
-  const handleRent = async (bookId: number) => {
-    const ok = await createRental({ userId: user.id, bookId });
-    if (ok) await refresh();
-  };
-
-  const handleReturn = async (rentalId: number) => {
-    const ok = await deleteRental(rentalId);
-    if (ok) await refresh();
-  };
-
-  const loading = booksLoading || rentalsLoading;
-  const error = booksError || rentalsError;
+  const {
+    books, rentals, loading, error,
+    showModal, editingBook, form, setForm,
+    openCreate, openEdit, closeModal,
+    handleSubmit, handleDelete, handleRent, handleReturn,
+  } = useCatalogPage(user);
 
   return (
     <div className="page">

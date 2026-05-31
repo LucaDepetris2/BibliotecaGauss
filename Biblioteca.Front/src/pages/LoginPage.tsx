@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useLoginPage } from '../hooks/useLoginPage';
 import type { AuthUser, LoginInput } from '../types';
 
 interface Props {
@@ -10,20 +10,7 @@ interface Props {
 }
 
 export function LoginPage({ onLogin, user, error, loading }: Props) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [form, setForm] = useState<LoginInput>({ name: '', password: '' });
-  const registered = (location.state as { registered?: boolean } | null)?.registered;
-
-  useEffect(() => {
-    if (user) navigate('/catalog', { replace: true });
-  }, [user, navigate]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const success = await onLogin(form);
-    if (success) navigate('/catalog', { replace: true });
-  };
+  const { form, setForm, handleSubmit, registered } = useLoginPage({ onLogin, user });
 
   return (
     <div className="login-page">

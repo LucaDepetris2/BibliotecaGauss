@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useRegisterPage } from '../hooks/useRegisterPage';
 import type { UserInput } from '../types';
 
 interface Props {
@@ -9,22 +9,7 @@ interface Props {
 }
 
 export function RegisterPage({ onRegister, error, loading }: Props) {
-  const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', password: '', confirm: '' });
-  const [validationError, setValidationError] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setValidationError(null);
-
-    if (form.password !== form.confirm) {
-      setValidationError('Las contraseñas no coinciden');
-      return;
-    }
-
-    const success = await onRegister({ name: form.name, password: form.password });
-    if (success) navigate('/login', { state: { registered: true } });
-  };
+  const { form, setForm, validationError, handleSubmit } = useRegisterPage({ onRegister });
 
   return (
     <div className="login-page">
